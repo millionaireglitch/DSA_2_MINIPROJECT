@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="Experiment 4: Realistic vs. Adversarial Dictionaries (N = 10,000, k = 2)" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<title>Experiment 4: Realistic vs. Adversarial Dictionaries (N = 10,000, k = 2)</title>
+
+<rect x="0" y="0" width="860" height="440" fill="#ffffff" rx="8"/>
+<text x="78" y="28" font-size="17" font-weight="700" fill="#0f172a">Experiment 4: Realistic vs. Adversarial Dictionaries (N = 10,000, k = 2)</text>
+<text x="78" y="48" font-size="12" fill="#475569">Uniform-length entries defeat length filtering/bucketing; shared prefix delays early abort</text>
+<line x1="78" y1="366.0" x2="650" y2="366.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="370.0" text-anchor="end" font-size="11" fill="#334155">0.000</text>
+<line x1="78" y1="307.2" x2="650" y2="307.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="311.2" text-anchor="end" font-size="11" fill="#334155">109.1</text>
+<line x1="78" y1="248.4" x2="650" y2="248.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="252.4" text-anchor="end" font-size="11" fill="#334155">218.3</text>
+<line x1="78" y1="189.6" x2="650" y2="189.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="193.6" text-anchor="end" font-size="11" fill="#334155">327.4</text>
+<line x1="78" y1="130.8" x2="650" y2="130.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="134.8" text-anchor="end" font-size="11" fill="#334155">436.5</text>
+<line x1="78" y1="72.0" x2="650" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="76.0" text-anchor="end" font-size="11" fill="#334155">545.6</text>
+<line x1="78" y1="72" x2="78" y2="366" stroke="#334155" stroke-width="1.5"/>
+<line x1="78" y1="366" x2="650" y2="366" stroke="#334155" stroke-width="1.5"/>
+<text x="20" y="219.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 20 219.0)">Median Runtime (ms / query)</text>
+<rect x="102.8" y="110.3" width="26.2" height="255.7" fill="#c0392b" rx="2"/>
+<text x="115.9" y="105.3" text-anchor="middle" font-size="9.5" fill="#1e293b">474.5</text>
+<rect x="131.0" y="291.6" width="26.2" height="74.4" fill="#d97706" rx="2"/>
+<text x="144.1" y="286.6" text-anchor="middle" font-size="9.5" fill="#1e293b">138.0</text>
+<rect x="159.2" y="355.6" width="26.2" height="10.4" fill="#2563eb" rx="2"/>
+<text x="172.3" y="350.6" text-anchor="middle" font-size="9.5" fill="#1e293b">19.4</text>
+<rect x="187.4" y="356.8" width="26.2" height="9.2" fill="#059669" rx="2"/>
+<text x="200.6" y="351.8" text-anchor="middle" font-size="9.5" fill="#1e293b">17.0</text>
+<rect x="215.7" y="354.8" width="26.2" height="11.2" fill="#7c3aed" rx="2"/>
+<text x="228.8" y="349.8" text-anchor="middle" font-size="9.5" fill="#1e293b">20.8</text>
+<text x="173.3" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Realistic Campus</text>
+<rect x="293.5" y="169.8" width="26.2" height="196.2" fill="#c0392b" rx="2"/>
+<text x="306.6" y="164.8" text-anchor="middle" font-size="9.5" fill="#1e293b">364.2</text>
+<rect x="321.7" y="169.4" width="26.2" height="196.6" fill="#d97706" rx="2"/>
+<text x="334.8" y="164.4" text-anchor="middle" font-size="9.5" fill="#1e293b">364.8</text>
+<rect x="349.9" y="331.5" width="26.2" height="34.5" fill="#2563eb" rx="2"/>
+<text x="363.0" y="326.5" text-anchor="middle" font-size="9.5" fill="#1e293b">64.0</text>
+<rect x="378.1" y="331.5" width="26.2" height="34.5" fill="#059669" rx="2"/>
+<text x="391.2" y="326.5" text-anchor="middle" font-size="9.5" fill="#1e293b">64.0</text>
+<rect x="406.3" y="324.1" width="26.2" height="41.9" fill="#7c3aed" rx="2"/>
+<text x="419.4" y="319.1" text-anchor="middle" font-size="9.5" fill="#1e293b">77.8</text>
+<text x="364.0" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Uniform Len=12 (0% Len Pruned)</text>
+<rect x="484.1" y="168.7" width="26.2" height="197.3" fill="#c0392b" rx="2"/>
+<text x="497.2" y="163.7" text-anchor="middle" font-size="9.5" fill="#1e293b">366.1</text>
+<rect x="512.3" y="167.9" width="26.2" height="198.1" fill="#d97706" rx="2"/>
+<text x="525.4" y="162.9" text-anchor="middle" font-size="9.5" fill="#1e293b">367.7</text>
+<rect x="540.6" y="275.8" width="26.2" height="90.2" fill="#2563eb" rx="2"/>
+<text x="553.7" y="270.8" text-anchor="middle" font-size="9.5" fill="#1e293b">167.5</text>
+<rect x="568.8" y="275.5" width="26.2" height="90.5" fill="#059669" rx="2"/>
+<text x="581.9" y="270.5" text-anchor="middle" font-size="9.5" fill="#1e293b">168.0</text>
+<rect x="597.0" y="250.0" width="26.2" height="116.0" fill="#7c3aed" rx="2"/>
+<text x="610.1" y="245.0" text-anchor="middle" font-size="9.5" fill="#1e293b">215.2</text>
+<text x="554.7" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Uniform + Prefix-6</text>
+<rect x="658" y="70" width="188" height="152" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<rect x="666" y="86" width="14" height="14" fill="#c0392b" rx="2"/>
+<text x="688" y="97" font-size="11" fill="#0f172a">Full DP (Baseline)</text>
+<rect x="666" y="112" width="14" height="14" fill="#d97706" rx="2"/>
+<text x="688" y="123" font-size="11" fill="#0f172a">Length Filter + Full DP</text>
+<rect x="666" y="138" width="14" height="14" fill="#2563eb" rx="2"/>
+<text x="688" y="149" font-size="11" fill="#0f172a">Banded DP (Flat Scan)</text>
+<rect x="666" y="164" width="14" height="14" fill="#059669" rx="2"/>
+<text x="688" y="175" font-size="11" fill="#0f172a">Length Buckets + Banded DP</text>
+<rect x="666" y="190" width="14" height="14" fill="#7c3aed" rx="2"/>
+<text x="688" y="201" font-size="11" fill="#0f172a">Length Buckets + Banded OSA</text>
+</svg>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study No. 12 — Spelling Suggestion Ranker</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --red: #c0392b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px 20px 64px;
+    }
+    .toolbar {
+      width: min(1160px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-btns button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .nav-btns button:hover { background: #e2e8f0; }
+    .slide {
+      display: none;
+      width: min(1160px, 100%);
+      min-height: 652px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 34px 42px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    h1 { margin: 4px 0 0; font-size: 26px; color: var(--ink); }
+    h2 { margin: 0 0 8px; font-size: 16px; color: var(--blue); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .box.highlight {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .box.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; font-size: 14px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .kpi .val { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .chart-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .slide-footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .deliv-link {
+      display: block;
+      text-decoration: none;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .deliv-link:hover { background: #dbeafe; }
+    .deliv-link span { display: block; font-size: 11px; font-weight: 400; color: #475569; margin-top: 2px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Case Study No. 12:</strong> Spelling Suggestion Ranker (Edit Distance &amp; String Algorithms)</div>
+    <div class="nav-btns">
+      <span id="counter">Slide 1 / 4</span>
+      <button onclick="go(-1)">&#8592; Prev</button>
+      <button onclick="go(1)">Next &#8594;</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" id="slide-1">
+    <div>
+      <div class="slide-header">
+        <div>
+          <div class="tag">Slide 1 of 4 &bull; Scenario &amp; Computational Model</div>
+          <h1>Campus Directory Spelling Suggestion Ranker</h1>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">Edit Distance &amp; String Algorithms</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h2>1. Problem Formulation</h2>
+          <ul>
+            <li><strong>Scenario:</strong> Campus directory search receives misspelled student/faculty names and must return likely corrections interactively (&lt; 50 ms).</li>
+            <li><strong>Input:</strong>
+              <ul>
+                <li>Raw query <code>q</code> &rarr; normalized (trimmed, collapsed spaces, lowercase).</li>
+                <li>Directory <code>D = {(w_i, f_i)}</code> of <code>N</code> deduplicated entries with frequency weight <code>f_i</code>.</li>
+                <li>Threshold <code>k &ge; 0</code> and result cap <code>top_k = r</code>.</li>
+              </ul>
+            </li>
+            <li><strong>Output:</strong> Top-<code>r</code> candidates with <code>d(q, w) &le; k</code> ordered deterministically by:
+              <br><code>(distance, -frequency, first_char_mismatch, ||q|-|w||, w)</code>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h2>2. Cost Model, Assumptions &amp; Success Criteria</h2>
+          <ul>
+            <li><strong>Uniform Unit Costs:</strong> Insertion = 1, Deletion = 1, Substitution = 1 (Match = 0).</li>
+            <li><strong>Transposition Extension (OSA):</strong> Adjacent character swap (<code>ab &harr; ba</code>) costs <strong>1</strong> in OSA vs <strong>2</strong> in standard Levenshtein.</li>
+            <li><strong>Key Assumptions:</strong>
+              <ul>
+                <li>Human typos typically fall within <code>k &isin; {1, 2, 3}</code> edits.</li>
+                <li>In-memory directory (<code>N &le; 100k</code>; <code>20k</code> entries = 5.55 MB).</li>
+                <li>OSA forbids re-editing a substring (<code>osa("ca","abc") = 3</code>).</li>
+              </ul>
+            </li>
+            <li><strong>Success Criteria:</strong> 100% equivalence between pruned/banded Levenshtein and Full DP; sub-50 ms at <code>N = 20k</code>; high Top-1 accuracy across swap &amp; single-edit typos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box highlight" style="margin-top:16px;">
+        <h2>3. Validation Before Benchmarking (13 / 13 Test Suites Passed)</h2>
+        <div class="grid-3" style="margin-top:6px;font-size:13px;">
+          <div><strong>Hand-Worked Matrices:</strong> Verified <code>kitten&rarr;sitting</code> (3), <code>saturday&rarr;sunday</code> (3), <code>micheal&rarr;michael</code> (Lev=2 vs OSA=1).</div>
+          <div><strong>5,000 Differential Tests:</strong> 2,500 Levenshtein + 2,500 OSA random dense pairs across <code>k &isin; {0..5}</code>: 0 mismatches.</div>
+          <div><strong>Boundary &amp; Adversarial:</strong> Empty query/dict, duplicate merging, 150-char names, tie-breaking, and unreachable <code>k</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Use &larr; / &rarr; arrow keys to navigate</span>
+      <span>Deliverable: <a href="../docs/algorithm_design.md">Algorithm Design Doc</a></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" id="slide-2">
+    <div>
+      <div class="slide-header">
+        <div>
+          <div class="tag">Slide 2 of 4 &bull; Algorithms &amp; Correctness</div>
+          <h1>Five Evaluated Strategies &amp; Pruning Invariants</h1>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">Time vs. Auxiliary Space</div>
+      </div>
+
+      <img class="chart-img" style="max-height:225px;margin-bottom:14px;" src="../benchmarks/charts/diagram_dp_band.svg" alt="Full DP vs Banded DP Diagram" />
+
+      <table>
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Core Mechanism</th>
+            <th>Typical Time / Query</th>
+            <th>Aux Space</th>
+            <th>Why It Is Correct</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>full_dp</code></td>
+            <td>Rolling 1D Wagner&ndash;Fischer over all <code>N</code> entries</td>
+            <td><code>&Theta;(N &middot; m &middot; n)</code></td>
+            <td><code>O(min(m,n))</code></td>
+            <td>Exact DP recurrence over all prefixes</td>
+          </tr>
+          <tr>
+            <td><code>length_filter_dp</code></td>
+            <td>Skip if <code>||q| - |w|| &gt; k</code>, else Full DP</td>
+            <td><code>O(N + N_cand &middot; m &middot; n)</code></td>
+            <td><code>O(min(m,n))</code></td>
+            <td>Net ins/del lower bound: <code>d(q,w) &ge; ||q|-|w||</code></td>
+          </tr>
+          <tr>
+            <td><code>banded_dp</code></td>
+            <td>Length filter + band <code>|i-j| &le; k</code> + early row abort</td>
+            <td><code>O(N + N_cand &middot; k &middot; r_abort)</code></td>
+            <td><code>O(min(m,n))</code></td>
+            <td>Exiting band costs &gt; <code>k</code>; row min is monotonic</td>
+          </tr>
+          <tr>
+            <td><code>bucket_banded_dp</code></td>
+            <td>Hash buckets <code>[m-k .. m+k]</code> + Banded DP</td>
+            <td><code>O(k + N_cand &middot; k &middot; r_abort)</code></td>
+            <td><code>O(min(m,n))</code></td>
+            <td>Probes only valid length buckets (skips 75%+)</td>
+          </tr>
+          <tr>
+            <td><code>bucket_banded_osa</code></td>
+            <td>Length buckets + Banded OSA (transposition = 1)</td>
+            <td><code>O(k + N_cand &middot; k &middot; r_abort)</code></td>
+            <td><code>O(min(m,n))</code></td>
+            <td>Swap preserves <code>(i-j)</code>; <code>D[i-1,j-1] &le; D[i-2,j-2]+1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <span>Rolling 1D arrays keep query RAM &le; 1.04 KB across all methods</span>
+      <span>Code: <a href="../src/edit_distance.py">src/edit_distance.py</a> &bull; <a href="../src/ranker.py">src/ranker.py</a></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" id="slide-3">
+    <div>
+      <div class="slide-header">
+        <div>
+          <div class="tag">Slide 3 of 4 &bull; Experimental Evidence</div>
+          <h1>Measured Scalability, Adversarial Limits &amp; Ranking Quality</h1>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">Python 3.9.6 &bull; arm64 macOS &bull; Median of 5 runs</div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="val">27.2&times;</div>
+          <div class="lbl"><code>bucket_banded_dp</code> speedup at N=20k (35.4 vs 964.8 ms)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">98.1%</div>
+          <div class="lbl">DP cell reduction at N=20k (71.9k vs 3.82M cells)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">100%</div>
+          <div class="lbl">OSA Top-1 transposition accuracy at k=1 (Lev = 0%)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">296.5&times;</div>
+          <div class="lbl">Speedup at L=120 chars via early row abort</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <img class="chart-img" src="../benchmarks/charts/chart1_scalability_n.svg" alt="Scalability vs N" />
+          <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+            <strong>Threshold &amp; Adversarial Limits:</strong> At <code>k=8</code>, 66.3% pass length filter and <code>bucket_banded_dp</code> rises to 247.2 ms. On <code>uniform_prefix6</code> (all length 12, shared 6-char prefix), early abort delays and latency jumps 10&times; (17.0 &rarr; 168.0 ms).
+          </div>
+        </div>
+        <div>
+          <img class="chart-img" src="../benchmarks/charts/chart5_ranking_accuracy.svg" alt="Ranking Accuracy by Error Category" />
+          <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+            <strong>Tie-Breaking Insight:</strong> On 2-edit queries, undamped Zipf frequency slightly lowered Top-1 (94% vs 96% without freq) because popular bystanders at distance 2 outranked rare targets.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>All 5 experiments reproducible via <code>python3 benchmarks/run_benchmarks.py</code></span>
+      <span>Report: <a href="../docs/analytical_report.md">Analytical Report</a></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" id="slide-4">
+    <div>
+      <div class="slide-header">
+        <div>
+          <div class="tag">Slide 4 of 4 &bull; Recommendation &amp; Deliverables</div>
+          <h1>Trade-Offs, Safeguards &amp; Final Recommendation</h1>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">Evidence-Based Conclusion</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box highlight">
+          <h2>Recommended Architecture</h2>
+          <p style="margin:6px 0;font-size:14px;">
+            Use <strong><code>bucket_banded_osa</code></strong> (Length-Bucketed Index + Banded Optimal String Alignment with Early Abort) at <code>k = 2</code>.
+          </p>
+          <ul>
+            <li><strong>21.2&times; faster</strong> than <code>full_dp</code> at <code>N=20k</code> (<strong>45.5 ms</strong> vs 964.8 ms; <strong>20.8 ms</strong> at <code>N=10k</code>).</li>
+            <li>Only <strong>1.04 KB</strong> per-query auxiliary memory; <strong>5.55 MB</strong> total dictionary footprint at <code>N=20k</code>.</li>
+            <li>Captures adjacent transpositions (<code>micheal</code>, <code>snhea shrama</code>) that standard Levenshtein misses at tight thresholds.</li>
+          </ul>
+        </div>
+
+        <div class="box warn">
+          <h2>Uncaptured Errors &amp; Required Safeguards</h2>
+          <ul>
+            <li><strong>Metric Blind Spots:</strong> Phonetic typos (<code>katreena</code>&harr;<code>katherine</code>, d=4), nicknames (<code>mike</code>&harr;<code>michael</code>, d=4), and token swaps (<code>sharma sneha</code>&harr;<code>sneha sharma</code>, d=8).</li>
+            <li><strong>Safeguard 1 (Adaptive <code>k</code>):</strong> Cap <code>k &le; min(2, floor(|q|/3))</code> so short names do not over-match.</li>
+            <li><strong>Safeguard 2 (Damped Frequency):</strong> Use <code>log(1 + freq)</code> tie-breaking to avoid popularity overshadowing.</li>
+            <li><strong>Safeguard 3 (Prefix/Scale Defense):</strong> Add a char-count lower bound before DP and a token-level / <em>q</em>-gram pre-filter for <code>N &gt; 50k</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:14px;">
+        <h2>Complete Case Study Deliverables (Direct Hyperlinks)</h2>
+        <div class="links-grid">
+          <a class="deliv-link" href="../docs/algorithm_design.md">
+            1. Algorithm Design Doc
+            <span>Spec, pseudocode, proofs, complexity</span>
+          </a>
+          <a class="deliv-link" href="../src/edit_distance.py">
+            2a. Edit Distance Kernels
+            <span>Full, Banded, and OSA DP in Python</span>
+          </a>
+          <a class="deliv-link" href="../src/ranker.py">
+            2b. Dictionary &amp; Ranker
+            <span>Length buckets &amp; deterministic tie-breaking</span>
+          </a>
+          <a class="deliv-link" href="../tests/test_spelling_ranker.py">
+            2c. Reproducible Test Suite
+            <span>13 test suites / 5,000+ differential checks</span>
+          </a>
+          <a class="deliv-link" href="../docs/analytical_report.md">
+            3a. Analytical Report
+            <span>Tables, charts, trade-offs, limitations</span>
+          </a>
+          <a class="deliv-link" href="../benchmarks/results/benchmark_summary.json">
+            3b. Raw Benchmark Data
+            <span>JSON &amp; CSV metrics + 6 labelled SVGs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Ready for viva: all metrics trace directly to reproducible scripts &amp; logs</span>
+      <span><a href="../README.md">Project README</a></span>
+    </div>
+  </section>
+
+  <script>
+    let current = 1;
+    const total = 4;
+    function show(n) {
+      current = Math.max(1, Math.min(total, n));
+      for (let i = 1; i <= total; i++) {
+        document.getElementById("slide-" + i).classList.toggle("active", i === current);
+      }
+      document.getElementById("counter").textContent = "Slide " + current + " / " + total;
+    }
+    function go(delta) { show(current + delta); }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      else if (e.key >= "1" && e.key <= "4") { show(Number(e.key)); }
+    });
+  </script>
+</body>
+</html>

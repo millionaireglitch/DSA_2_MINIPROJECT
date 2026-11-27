@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="Experiment 5: Top-1 Ranking Accuracy by Error Category (N = 2,000)" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<title>Experiment 5: Top-1 Ranking Accuracy by Error Category (N = 2,000)</title>
+
+<rect x="0" y="0" width="860" height="440" fill="#ffffff" rx="8"/>
+<text x="78" y="28" font-size="17" font-weight="700" fill="#0f172a">Experiment 5: Top-1 Ranking Accuracy by Error Category (N = 2,000)</text>
+<text x="78" y="48" font-size="12" fill="#475569">250 misspelled queries (50/category); OSA captures transpositions at k=1 where Levenshtein fails</text>
+<line x1="78" y1="366.0" x2="650" y2="366.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="370.0" text-anchor="end" font-size="11" fill="#334155">0.000%</text>
+<line x1="78" y1="307.2" x2="650" y2="307.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="311.2" text-anchor="end" font-size="11" fill="#334155">21.0%</text>
+<line x1="78" y1="248.4" x2="650" y2="248.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="252.4" text-anchor="end" font-size="11" fill="#334155">42.0%</text>
+<line x1="78" y1="189.6" x2="650" y2="189.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="193.6" text-anchor="end" font-size="11" fill="#334155">63.0%</text>
+<line x1="78" y1="130.8" x2="650" y2="130.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="134.8" text-anchor="end" font-size="11" fill="#334155">84.0%</text>
+<line x1="78" y1="72.0" x2="650" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="76.0" text-anchor="end" font-size="11" fill="#334155">105.0%</text>
+<line x1="78" y1="72" x2="78" y2="366" stroke="#334155" stroke-width="1.5"/>
+<line x1="78" y1="366" x2="650" y2="366" stroke="#334155" stroke-width="1.5"/>
+<text x="20" y="219.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 20 219.0)">Top-1 Accuracy (%)</text>
+<rect x="92.9" y="86.0" width="19.2" height="280.0" fill="#2563eb" rx="2"/>
+<text x="102.5" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="114.0" y="86.0" width="19.2" height="280.0" fill="#059669" rx="2"/>
+<text x="123.6" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="135.2" y="86.0" width="19.2" height="280.0" fill="#7c3aed" rx="2"/>
+<text x="144.8" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="156.4" y="86.0" width="19.2" height="280.0" fill="#d97706" rx="2"/>
+<text x="165.9" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<text x="135.2" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Insertion</text>
+<rect x="207.3" y="86.0" width="19.2" height="280.0" fill="#2563eb" rx="2"/>
+<text x="216.9" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="228.4" y="86.0" width="19.2" height="280.0" fill="#059669" rx="2"/>
+<text x="238.0" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="249.6" y="86.0" width="19.2" height="280.0" fill="#7c3aed" rx="2"/>
+<text x="259.2" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="270.8" y="86.0" width="19.2" height="280.0" fill="#d97706" rx="2"/>
+<text x="280.3" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<text x="249.6" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Deletion</text>
+<rect x="321.7" y="86.0" width="19.2" height="280.0" fill="#2563eb" rx="2"/>
+<text x="331.3" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="342.8" y="86.0" width="19.2" height="280.0" fill="#059669" rx="2"/>
+<text x="352.4" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="364.0" y="86.0" width="19.2" height="280.0" fill="#7c3aed" rx="2"/>
+<text x="373.6" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="385.2" y="86.0" width="19.2" height="280.0" fill="#d97706" rx="2"/>
+<text x="394.7" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<text x="364.0" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Substitution</text>
+<rect x="436.1" y="366.0" width="19.2" height="1.0" fill="#2563eb" rx="2"/>
+<text x="445.7" y="361.0" text-anchor="middle" font-size="9.5" fill="#1e293b">0.000</text>
+<rect x="457.2" y="86.0" width="19.2" height="280.0" fill="#059669" rx="2"/>
+<text x="466.8" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="478.4" y="86.0" width="19.2" height="280.0" fill="#7c3aed" rx="2"/>
+<text x="488.0" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<rect x="499.6" y="86.0" width="19.2" height="280.0" fill="#d97706" rx="2"/>
+<text x="509.1" y="81.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100.0</text>
+<text x="478.4" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Transposition</text>
+<rect x="550.5" y="366.0" width="19.2" height="1.0" fill="#2563eb" rx="2"/>
+<text x="560.1" y="361.0" text-anchor="middle" font-size="9.5" fill="#1e293b">0.000</text>
+<rect x="571.6" y="366.0" width="19.2" height="1.0" fill="#059669" rx="2"/>
+<text x="581.2" y="361.0" text-anchor="middle" font-size="9.5" fill="#1e293b">0.000</text>
+<rect x="592.8" y="102.8" width="19.2" height="263.2" fill="#7c3aed" rx="2"/>
+<text x="602.4" y="97.8" text-anchor="middle" font-size="9.5" fill="#1e293b">94.0</text>
+<rect x="614.0" y="102.8" width="19.2" height="263.2" fill="#d97706" rx="2"/>
+<text x="623.5" y="97.8" text-anchor="middle" font-size="9.5" fill="#1e293b">94.0</text>
+<text x="592.8" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">2-Edit</text>
+<rect x="658" y="70" width="188" height="126" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<rect x="666" y="86" width="14" height="14" fill="#2563eb" rx="2"/>
+<text x="688" y="97" font-size="11" fill="#0f172a">Levenshtein (k=1)</text>
+<rect x="666" y="112" width="14" height="14" fill="#059669" rx="2"/>
+<text x="688" y="123" font-size="11" fill="#0f172a">OSA Transposition (k=1)</text>
+<rect x="666" y="138" width="14" height="14" fill="#7c3aed" rx="2"/>
+<text x="688" y="149" font-size="11" fill="#0f172a">Levenshtein (k=2)</text>
+<rect x="666" y="164" width="14" height="14" fill="#d97706" rx="2"/>
+<text x="688" y="175" font-size="11" fill="#0f172a">OSA Transposition (k=2)</text>
+</svg>

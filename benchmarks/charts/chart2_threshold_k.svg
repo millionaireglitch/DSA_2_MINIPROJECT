@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" role="img" aria-label="Experiment 2: Threshold Sensitivity at N = 10,000" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<title>Experiment 2: Threshold Sensitivity at N = 10,000</title>
+
+<rect x="0" y="0" width="860" height="480" fill="#ffffff" rx="8"/>
+<text x="84" y="28" font-size="17" font-weight="700" fill="#0f172a">Experiment 2: Threshold Sensitivity at N = 10,000</text>
+<text x="84" y="48" font-size="12" fill="#475569">As threshold k increases, pruning weakens and banded DP converges toward full DP</text>
+<line x1="84" y1="412.0" x2="630" y2="412.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="416.0" text-anchor="end" font-size="11" fill="#334155">0.000</text>
+<line x1="84" y1="344.0" x2="630" y2="344.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="348.0" text-anchor="end" font-size="11" fill="#334155">106.9</text>
+<line x1="84" y1="276.0" x2="630" y2="276.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="280.0" text-anchor="end" font-size="11" fill="#334155">213.8</text>
+<line x1="84" y1="208.0" x2="630" y2="208.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="212.0" text-anchor="end" font-size="11" fill="#334155">320.7</text>
+<line x1="84" y1="140.0" x2="630" y2="140.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="144.0" text-anchor="end" font-size="11" fill="#334155">427.6</text>
+<line x1="84" y1="72.0" x2="630" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="76.0" text-anchor="end" font-size="11" fill="#334155">534.6</text>
+<line x1="84.0" y1="72" x2="84.0" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="84.0" y="432" text-anchor="middle" font-size="11" fill="#334155">0</text>
+<line x1="152.2" y1="72" x2="152.2" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="152.2" y="432" text-anchor="middle" font-size="11" fill="#334155">1</text>
+<line x1="220.5" y1="72" x2="220.5" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="220.5" y="432" text-anchor="middle" font-size="11" fill="#334155">2</text>
+<line x1="288.8" y1="72" x2="288.8" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="288.8" y="432" text-anchor="middle" font-size="11" fill="#334155">3</text>
+<line x1="357.0" y1="72" x2="357.0" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="357.0" y="432" text-anchor="middle" font-size="11" fill="#334155">4</text>
+<line x1="425.2" y1="72" x2="425.2" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="425.2" y="432" text-anchor="middle" font-size="11" fill="#334155">5</text>
+<line x1="630.0" y1="72" x2="630.0" y2="412" stroke="#f1f5f9" stroke-width="1"/>
+<text x="630.0" y="432" text-anchor="middle" font-size="11" fill="#334155">8</text>
+<line x1="84" y1="72" x2="84" y2="412" stroke="#334155" stroke-width="1.5"/>
+<line x1="84" y1="412" x2="630" y2="412" stroke="#334155" stroke-width="1.5"/>
+<text x="357.0" y="464" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Edit Distance Threshold k</text>
+<text x="20" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 20 242.0)">Median Runtime (ms / query)</text>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.5" points="84.0,108.8 152.2,111.1 220.5,110.2 288.8,109.9 357.0,109.8 425.2,109.9 630.0,108.4"/>
+<circle cx="84.0" cy="108.8" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="152.2" cy="111.1" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.5" cy="110.2" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.8" cy="109.9" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="357.0" cy="109.8" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="425.2" cy="109.9" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="630.0" cy="108.4" r="3.8" fill="#c0392b" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,3" points="84.0,392.8 152.2,359.1 220.5,323.7 288.8,294.6 357.0,266.5 425.2,236.6 630.0,182.2"/>
+<circle cx="84.0" cy="392.8" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="152.2" cy="359.1" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.5" cy="323.7" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.8" cy="294.6" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="357.0" cy="266.5" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="425.2" cy="236.6" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="630.0" cy="182.2" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="84.0,410.2 152.2,406.4 220.5,399.6 288.8,388.0 357.0,372.4 425.2,346.5 630.0,255.8"/>
+<circle cx="84.0" cy="410.2" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="152.2" cy="406.4" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.5" cy="399.6" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.8" cy="388.0" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="357.0" cy="372.4" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="425.2" cy="346.5" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="630.0" cy="255.8" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.5" points="84.0,411.8 152.2,408.0 220.5,401.1 288.8,389.8 357.0,373.2 425.2,346.9 630.0,254.8"/>
+<circle cx="84.0" cy="411.8" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="152.2" cy="408.0" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.5" cy="401.1" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.8" cy="389.8" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="357.0" cy="373.2" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="425.2" cy="346.9" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="630.0" cy="254.8" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,3" points="84.0,411.9 152.2,407.4 220.5,398.5 288.8,384.7 357.0,363.0 425.2,328.9 630.0,209.2"/>
+<circle cx="84.0" cy="411.9" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="152.2" cy="407.4" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.5" cy="398.5" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.8" cy="384.7" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="357.0" cy="363.0" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="425.2" cy="328.9" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="630.0" cy="209.2" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<rect x="640" y="70" width="204" height="152" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<line x1="648" y1="92" x2="668" y2="92" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="658" cy="92" r="3.5" fill="#c0392b"/>
+<text x="676" y="96" font-size="11" fill="#0f172a">Full DP (Baseline)</text>
+<line x1="648" y1="118" x2="668" y2="118" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="658" cy="118" r="3.5" fill="#d97706"/>
+<text x="676" y="122" font-size="11" fill="#0f172a">Length Filter + Full DP</text>
+<line x1="648" y1="144" x2="668" y2="144" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="658" cy="144" r="3.5" fill="#2563eb"/>
+<text x="676" y="148" font-size="11" fill="#0f172a">Banded DP (Flat Scan)</text>
+<line x1="648" y1="170" x2="668" y2="170" stroke="#059669" stroke-width="2.5"/>
+<circle cx="658" cy="170" r="3.5" fill="#059669"/>
+<text x="676" y="174" font-size="11" fill="#0f172a">Length Buckets + Banded DP</text>
+<line x1="648" y1="196" x2="668" y2="196" stroke="#7c3aed" stroke-width="2.5"/>
+<circle cx="658" cy="196" r="3.5" fill="#7c3aed"/>
+<text x="676" y="200" font-size="11" fill="#0f172a">Length Buckets + Banded OSA</text>
+</svg>

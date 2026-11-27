@@ -1,0 +1,16 @@
+experiment,workload,N,k,approach,median_ms,iqr_ms,min_ms,max_ms,dp_calls_per_query,dp_cells_per_query,length_pruned_per_query,early_aborts_per_query,peak_query_kb
+adversarial_workloads,realistic_campus,10000,2,full_dp,474.4754,0.498,473.0344,478.5136,10000.0,1876335.0,0.0,0.0,0.89
+adversarial_workloads,realistic_campus,10000,2,length_filter_dp,138.0497,0.3237,137.8864,138.4007,2406.2,556395.8,7593.8,0.0,0.89
+adversarial_workloads,realistic_campus,10000,2,banded_dp,19.3569,0.0256,19.301,19.3904,2406.2,34991.0,7593.8,2402.2,0.83
+adversarial_workloads,realistic_campus,10000,2,bucket_banded_dp,17.0122,0.2474,16.9121,17.2475,2406.2,34991.0,0.0,2402.2,0.88
+adversarial_workloads,realistic_campus,10000,2,bucket_banded_osa,20.8342,0.2854,20.5616,20.9495,2406.2,35043.8,0.0,2402.2,1.04
+adversarial_workloads,uniform_len12,10000,2,full_dp,364.172,0.9075,363.2679,366.3649,10000.0,1440000.0,0.0,0.0,0.73
+adversarial_workloads,uniform_len12,10000,2,length_filter_dp,364.8181,0.1861,363.6045,366.0267,10000.0,1440000.0,0.0,0.0,0.73
+adversarial_workloads,uniform_len12,10000,2,banded_dp,63.953,0.2796,63.5329,64.1095,10000.0,131636.0,0.0,9999.0,0.67
+adversarial_workloads,uniform_len12,10000,2,bucket_banded_dp,63.9569,13.0056,63.6566,93.6993,10000.0,131636.0,0.0,9999.0,0.72
+adversarial_workloads,uniform_len12,10000,2,bucket_banded_osa,77.7569,0.2686,77.5433,78.9022,10000.0,131640.0,0.0,9999.0,0.82
+adversarial_workloads,uniform_prefix6,10000,2,full_dp,366.1007,2.2438,365.7057,376.4713,10000.0,1440000.0,0.0,0.0,0.73
+adversarial_workloads,uniform_prefix6,10000,2,length_filter_dp,367.6925,0.6432,366.5552,368.0684,10000.0,1440000.0,0.0,0.0,0.73
+adversarial_workloads,uniform_prefix6,10000,2,banded_dp,167.4775,0.2953,166.3932,167.6576,10000.0,432107.2,0.0,9997.6,0.67
+adversarial_workloads,uniform_prefix6,10000,2,bucket_banded_dp,167.9758,1.3496,166.5367,168.6052,10000.0,432107.2,0.0,9997.6,0.72
+adversarial_workloads,uniform_prefix6,10000,2,bucket_banded_osa,215.245,1.1553,214.8515,216.26,10000.0,432113.4,0.0,9997.6,0.82
